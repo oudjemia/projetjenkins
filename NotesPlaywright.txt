@@ -1,0 +1,4 @@
+Installation:npm install --save-dev @playwright/test allure-playwright ou bien npm install -D @playwright/test allure-playwright allure-commandline
+Execution de tous les tests:npx playwright test 
+génération je fichier results:npx allure generate allure-results --clean -o allure-report
+ouvrir le fichier allure :npx allure open allure-report

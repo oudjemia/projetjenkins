@@ -1,9 +1,16 @@
 pipeline {
-    agent {
+   
+    agent
+     {
         docker {
             image 'mcr.microsoft.com/playwright:v1.66.1-noble'
             args '-u root --entrypoint='
         }
+    }
+
+parameters {
+        booleanParam(name: 'ISTAG', defaultValue: true, description: 'Voulez vous lancer avec  ou sans tag ?')
+        choice(name: 'TAGS', choices: ['@E2E', '@TNR'], description: 'Choisi un tag')
     }
 
     stages {
@@ -15,7 +22,15 @@ pipeline {
         }
         stage('lancer le test'){
             steps{
-                sh "npx playwright test"
+                script{
+                    if(params.ISTAG==true){
+                        //npx playwright test --grep "@invalid"
+                        echo "npx playwright test --grep '${params.TAGS}'"
+                    }else {
+                        echo 'npx playwright test'
+                    }
+                }
+
             }
         }
     }

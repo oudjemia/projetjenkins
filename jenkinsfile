@@ -6,7 +6,10 @@ pipeline {
         }
     }
 
-    parameters {
+triggers {
+// tests de nuit, du lundi au vendredi
+cron('* * * * *')}
+parameters {
         booleanParam(name: 'ISTAG', defaultValue: true, description: 'Voulez-vous lancer avec un tag ?')
         choice(name: 'TAGS', choices: ['@invalid', '@smoke', '@TNR'], description: 'Choisir le tag')
         booleanParam(name: 'ISBROWSER', defaultValue: true, description: 'Voulez-vous choisir un navigateur ?')

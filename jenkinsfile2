@@ -1,0 +1,92 @@
+pipeline {
+    agent {
+        docker {
+            image 'mcr.microsoft.com/playwright:v1.66.1-noble'
+            args '-u root --entrypoint='
+        }
+    }
+
+// triggers {
+// // tests de nuit, du lundi au vendredi
+// cron('* * * * *')}
+parameters {
+        booleanParam(name: 'SMOKE', defaultValue: false, description: 'Voulez-vous lancer avec un tag ?')
+        booleanParam(name: 'INVALID', defaultValue: false, description: 'Voulez-vous lancer avec un tag ?')
+        booleanParam(name: 'TNR', defaultValue: false, description: 'Voulez-vous lancer avec un tag ?')
+        
+}
+    stages {
+        stage('Installation des dépendances') {
+            steps {
+                sh "npm install"
+            }
+        }
+
+        stage('Vérifier les dépendances') {
+            steps {
+                sh "npx playwright --version"
+            }
+        }
+
+        stage('Lancement de test') {
+            steps {
+                script {
+                    if (params.SMOKE==true) {
+                        sh "npx playwright test --grep @smoke"
+                    } 
+                    if (params.INVALIDE==true) {
+                        sh "npx playwright test --grep @invalid"
+                    } 
+                    if (params.TNR==true) {
+                        sh "npx playwright test --grep @TNR"
+                    } 
+                      if (params.TNR==false && params.INVALIDE==false && params.TNR==false) {
+                       sh 'npx playwright test'
+                       
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
+// pipeline {
+   
+//     agent
+//      {
+//         docker {
+//             image 'mcr.microsoft.com/playwright:v1.66.1-noble'
+//             args '-u root --entrypoint='
+//         }
+//     }
+
+// parameters {
+//         booleanParam(name: 'ISTAG', defaultValue: true, description: 'Voulez vous lancer avec  ou sans tag ?')
+//         choice(name: 'TAGS', choices: ['@E2E', '@TNR'], description: 'Choisi un tag')
+
+//     }
+
+//     stages {
+        
+//         stage('installe les dependances'){
+//             steps{
+//                 sh "npm install"
+//             }
+//         }
+//         stage('lancer le test'){
+//             steps{
+//                 script{
+//                     if(params.ISTAG==true){
+//                         //npx playwright test --grep "@invalid"
+//                         echo "npx playwright test --grep '${params.TAGS}'"
+//                     }else {
+//                         echo 'npx playwright test'
+//                     }
+//                 }
+
+//             }
+//         }
+//     }
+// }
